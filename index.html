@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Kauã — presença digital para negócios locais: sites, catálogos digitais, WhatsApp e Google organizados. Atendimentos em breve.">
+<link rel="icon" href="data:,">
+<title>Kauã | Presença Digital — Seu negócio em um único link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f; --bg2:#101017; --panel:#14141d; --panel2:#191924;
+  --line:rgba(255,255,255,.09); --line2:rgba(168,85,247,.35);
+  --text:#f4f2fa; --muted:#a7a3b8; --muted2:#7d7990;
+  --purple:#a855f7; --purple2:#7c3aed; --violet:#c084fc; --glow:rgba(168,85,247,.45);
+  --green:#4ade80; --radius:20px;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font); background:var(--bg); color:var(--text);
+  line-height:1.55; overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--purple2);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+
+/* fundo: grade + brilho roxo */
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(720px 460px at 85% -5%,rgba(124,58,237,.28),transparent 65%),
+    radial-gradient(620px 420px at -10% 32%,rgba(168,85,247,.13),transparent 65%),
+    radial-gradient(700px 500px at 90% 88%,rgba(124,58,237,.16),transparent 65%),
+    var(--bg);
+}
+.bg-fx::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--purple2),var(--violet));z-index:60;box-shadow:0 0 12px var(--glow)}
+
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:96px 0 8px}
+.mono{font-family:var(--mono)}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(10,10,15,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em;font-size:1.05rem;min-height:44px}
+.logo-k{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--line2);border-radius:11px;background:linear-gradient(145deg,#1d1429,#12101a);
+  font-family:var(--mono);font-weight:700;font-size:1.15rem;color:var(--violet);
+  box-shadow:0 0 18px rgba(168,85,247,.25) inset,0 0 14px rgba(168,85,247,.18)}
+.logo small{display:block;font-family:var(--mono);font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-links a{padding:10px 14px;border-radius:10px;color:var(--muted);font-weight:600;font-size:.95rem;min-height:44px;display:flex;align-items:center;transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(168,85,247,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;
+  padding:13px 24px;border-radius:14px;font-weight:700;font-size:1rem;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 10px 30px rgba(124,58,237,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(124,58,237,.55)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--line2);background:rgba(168,85,247,.1);transform:translateY(-2px)}
+.nav .btn{min-height:44px;padding:10px 18px;font-size:.95rem}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;font-weight:500;
+  color:var(--violet);border:1px solid var(--line2);background:rgba(168,85,247,.09);
+  padding:7px 14px;border-radius:999px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.4rem);line-height:1.02;letter-spacing:-.035em;font-weight:900;margin:22px 0 20px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--violet),var(--purple) 55%,#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.22rem);color:var(--muted);max-width:34rem}
+.hero p.lead strong{color:var(--text)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 26px}
+.hero-note{font-family:var(--mono);font-size:.85rem;color:var(--muted2)}
+.hero-note b{color:var(--violet);font-weight:700}
+
+/* terminal */
+.terminal{background:linear-gradient(180deg,#15151f,#0e0e15);border:1px solid var(--line2);border-radius:var(--radius);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 40px rgba(124,58,237,.16);overflow:hidden}
+.term-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.term-head i{width:12px;height:12px;border-radius:50%;display:block}
+.term-head i:nth-child(1){background:#f87171}.term-head i:nth-child(2){background:#fbbf24}.term-head i:nth-child(3){background:#4ade80}
+.term-head span{margin-left:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted2)}
+.term-body{padding:22px 22px 26px;font-family:var(--mono);font-size:.92rem;line-height:1.85;min-height:252px}
+.term-body .p{color:var(--violet)}
+.term-body .ok{color:var(--green)}
+.term-body .dim{color:var(--muted2)}
+.term-body .w{color:#fff;font-weight:700}
+.caret{display:inline-block;width:9px;height:1.05em;background:var(--violet);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px var(--glow)}
+@keyframes blink{50%{opacity:0}}
+.term-foot{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 22px}
+.chip{font-family:var(--mono);font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.03)}
+.chip b{color:var(--violet)}
+
+/* faixa */
+.marquee{margin-top:64px;border-block:1px solid var(--line);padding:16px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-family:var(--mono);font-weight:700;letter-spacing:.14em;font-size:.9rem;color:var(--muted2);padding:0 22px;white-space:nowrap}
+.marquee span b{color:var(--purple)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- títulos de seção ---------- */
+.sec-head{max-width:44rem;margin-bottom:44px}
+.sec-tag{font-family:var(--mono);font-size:.85rem;color:var(--violet);font-weight:700}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);letter-spacing:-.03em;line-height:1.08;font-weight:900;margin:12px 0 14px}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+
+/* caminho do cliente */
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.path-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.25s}
+.path-card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.path-card .num{font-family:var(--mono);color:var(--purple);font-weight:700;font-size:.85rem}
+.path-card h3{font-size:1.3rem;letter-spacing:-.02em;margin:12px 0 8px}
+.path-card p{color:var(--muted);font-size:.98rem}
+.path-card .arrow{font-family:var(--mono);color:var(--muted2);margin-top:16px;display:block}
+
+/* ---------- serviços ---------- */
+.svc-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.svc-tab{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:20px;color:var(--text);transition:.22s;min-height:44px}
+.svc-tab:hover{border-color:var(--line2)}
+.svc-tab[aria-selected="true"]{border-color:var(--purple);background:linear-gradient(160deg,rgba(168,85,247,.16),rgba(124,58,237,.05));box-shadow:0 12px 32px rgba(124,58,237,.25)}
+.svc-tab .ic{font-family:var(--mono);font-weight:700;color:var(--violet);font-size:1.05rem;display:block;margin-bottom:10px}
+.svc-tab strong{font-size:1.08rem;letter-spacing:-.01em;display:block;line-height:1.25}
+.svc-tab small{color:var(--muted2);font-family:var(--mono);font-size:.72rem;display:block;margin-top:6px}
+.svc-panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--radius);
+  padding:38px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.svc-panel h3{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.025em;line-height:1.12;margin-bottom:14px}
+.svc-panel p{color:var(--muted);font-size:1.05rem;margin-bottom:20px}
+.svc-list{list-style:none;display:grid;gap:10px}
+.svc-list li{display:flex;gap:11px;color:var(--text);font-weight:500}
+.svc-list li::before{content:">";font-family:var(--mono);color:var(--purple);font-weight:700}
+.mock{background:#0c0c12;border:1px solid var(--line);border-radius:16px;padding:22px;font-family:var(--mono);font-size:.85rem;line-height:1.9;min-height:220px}
+.mock .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.1);margin:10px 0}
+.mock .bar.p{background:linear-gradient(90deg,var(--purple2),var(--violet))}
+.mock .bar.s{width:55%}.mock .bar.m{width:78%}
+.mock .row{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+.mock .row b{color:#fff}
+.mock .tag{color:var(--green)}
+.fade-swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* para quem */
+.forwho{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.forwho span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:12px 20px;font-weight:600;transition:.2s}
+.forwho span:hover{border-color:var(--purple);color:var(--violet);transform:translateY(-2px)}
+
+/* ---------- pacotes ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px 30px;
+  display:flex;flex-direction:column;transition:.25s}
+.plan:hover{transform:translateY(-6px);border-color:var(--line2)}
+.plan.featured{background:linear-gradient(170deg,rgba(168,85,247,.18),#15101f 55%);border-color:var(--purple);
+  box-shadow:0 24px 60px rgba(124,58,237,.35)}
+.plan .flag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;font-family:var(--mono);
+  font-size:.75rem;font-weight:700;letter-spacing:.06em;padding:7px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(124,58,237,.5)}
+.plan .cmd{font-family:var(--mono);font-size:.8rem;color:var(--muted2)}
+.plan h3{font-size:1.45rem;letter-spacing:-.02em;margin:8px 0 6px}
+.plan .desc{color:var(--muted);font-size:.97rem;min-height:3em}
+.price{display:flex;align-items:baseline;gap:6px;margin:22px 0 4px}
+.price small{font-family:var(--mono);color:var(--muted);font-size:.9rem}
+.price .val{font-size:2.7rem;font-weight:900;letter-spacing:-.04em;line-height:1}
+.plan.featured .price .val{color:var(--violet)}
+.price-note{font-family:var(--mono);font-size:.78rem;color:var(--muted2);margin-bottom:24px}
+.plan ul{list-style:none;display:grid;gap:12px;margin-bottom:30px;flex:1}
+.plan li{display:flex;gap:11px;color:#ddd9ec;font-size:.98rem}
+.plan li::before{content:"✓";color:var(--purple);font-weight:800;flex:none}
+.plan .btn{width:100%}
+.maint{margin-top:22px;border:1px dashed var(--line2);border-radius:18px;padding:24px 28px;
+  display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;background:rgba(168,85,247,.05)}
+.maint p{color:var(--muted);max-width:38rem}
+.maint p strong{color:var(--text)}
+.maint .mprice{font-family:var(--mono);font-weight:700;color:var(--violet);font-size:1.05rem;white-space:nowrap}
+.plans-note{margin-top:18px;font-family:var(--mono);font-size:.84rem;color:var(--muted2);text-align:center}
+
+/* ---------- processo ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative;transition:.25s}
+.step:hover{border-color:var(--line2);transform:translateY(-4px)}
+.step .n{font-family:var(--mono);font-weight:700;font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--purple);line-height:1}
+.step h3{margin:16px 0 8px;font-size:1.15rem;letter-spacing:-.01em}
+.step p{color:var(--muted);font-size:.96rem}
+.step code{font-family:var(--mono);font-size:.78rem;color:var(--violet);display:block;margin-top:16px}
+
+/* ---------- sobre ---------- */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;
+  background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:48px}
+.glitch-wrap{display:grid;place-items:center;padding:20px 0}
+.glitch{position:relative;font-family:var(--mono);font-weight:700;font-size:clamp(7rem,18vw,11rem);line-height:1;color:#fff;
+  text-shadow:0 0 44px rgba(168,85,247,.55)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+.glitch::before{color:var(--purple);animation:gl1 3.4s infinite steps(1);clip-path:inset(12% 0 58% 0)}
+.glitch::after{color:#67e8f9;opacity:.75;animation:gl2 2.9s infinite steps(1);clip-path:inset(62% 0 8% 0)}
+@keyframes gl1{0%,86%{transform:none;opacity:0}88%{transform:translate(-5px,2px);opacity:.9}92%{transform:translate(4px,-1px);opacity:.9}96%,100%{transform:none;opacity:0}}
+@keyframes gl2{0%,78%{transform:none;opacity:0}80%{transform:translate(5px,-2px);opacity:.8}84%{transform:translate(-4px,1px);opacity:.8}88%,100%{transform:none;opacity:0}}
+.glitch-sub{font-family:var(--mono);color:var(--muted);text-align:center;margin-top:14px;font-size:.9rem}
+.glitch-sub b{color:var(--violet)}
+.about h2{font-size:clamp(1.8rem,3.6vw,2.5rem);letter-spacing:-.03em;line-height:1.1;margin:12px 0 16px}
+.about p{color:var(--muted);font-size:1.05rem;margin-bottom:16px}
+.about p strong{color:var(--text)}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:12px;max-width:52rem}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:1.05rem;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--purple);font-size:1.4rem;font-weight:700;flex:none;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 24px 22px;color:var(--muted)}
+
+/* ---------- cta final / footer ---------- */
+.final{margin:104px 0 0;text-align:center;padding:76px 28px;border:1px solid var(--line2);border-radius:28px;
+  background:radial-gradient(560px 300px at 50% 0%,rgba(124,58,237,.32),transparent 70%),linear-gradient(180deg,#16111f,#0d0d13)}
+.final h2{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em;line-height:1.08;font-weight:900;max-width:38rem;margin:18px auto 16px}
+.final p{color:var(--muted);max-width:34rem;margin:0 auto 32px;font-size:1.08rem}
+.final .run{font-family:var(--mono);color:var(--violet);font-weight:700;margin-top:34px;font-size:1.05rem}
+.copy-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.copy-btn{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);
+  border-radius:12px;padding:12px 18px;font-family:var(--mono);font-size:.88rem;min-height:48px;transition:.2s}
+.copy-btn:hover{border-color:var(--line2);color:#fff}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:center;justify-content:space-between;color:var(--muted2);font-size:.92rem}
+.foot a{color:var(--muted);font-weight:600;padding:8px 4px;display:inline-block}
+.foot a:hover{color:var(--violet)}
+.foot .run{font-family:var(--mono);color:var(--violet);font-weight:700}
+
+/* ---------- animações da marca: terminal / glitch roxo ---------- */
+.hero{position:relative}
+.hero-grid,.quickbar{position:relative;z-index:1}
+section[id],#contato{scroll-margin-top:84px}
+.float-code{position:absolute;font-family:var(--mono);font-size:.8rem;color:rgba(192,132,252,.34);
+  pointer-events:none;white-space:nowrap;animation:floaty 7s ease-in-out infinite;z-index:0}
+.float-code.f1{top:26px;right:2%}
+.float-code.f2{top:44%;left:-104px;animation-delay:-2.4s;color:rgba(168,85,247,.22)}
+.float-code.f3{bottom:118px;right:6%;animation-delay:-4.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h1 .grad{background-size:220% 100%;animation:gradShift 6s ease-in-out infinite alternate}
+@keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+.logo-k{animation:kFlicker 5.5s steps(1) infinite}
+@keyframes kFlicker{0%,91%,94%,100%{transform:none;text-shadow:none}
+  92%{transform:translate(1px,-1px);text-shadow:2px 0 var(--purple),-2px 0 #67e8f9}
+  93%{transform:translate(-1px,1px);text-shadow:-2px 0 var(--purple),2px 0 #67e8f9}}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.btn-primary:hover::after{left:130%}
+.sec-tag::after{content:"_";animation:blink 1.1s steps(1) infinite}
+.terminal{position:relative}
+.terminal::after{content:"";position:absolute;left:0;right:0;top:-70px;height:64px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(168,85,247,.10),transparent);
+  animation:scan 5.5s linear infinite}
+@keyframes scan{to{transform:translateY(560px)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+
+/* barra de atalhos (comandos) no hero */
+.quickbar{margin-top:52px;border:1px solid var(--line2);border-radius:18px;padding:18px;
+  background:linear-gradient(160deg,rgba(168,85,247,.10),rgba(20,20,29,.72));
+  box-shadow:0 18px 44px rgba(0,0,0,.35),0 0 26px rgba(124,58,237,.12)}
+.quick-links{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.quick-link{position:relative;display:flex;align-items:center;gap:9px;min-height:56px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:13px;background:rgba(10,10,15,.55);
+  font-weight:700;font-size:.98rem;overflow:hidden;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.quick-link .qn{font-family:var(--mono);font-size:.72rem;color:var(--purple);font-weight:700}
+.quick-link .qp{font-family:var(--mono);color:var(--violet);opacity:0;transform:translateX(-6px);transition:.2s}
+.quick-link:hover,.quick-link:focus-visible{transform:translateY(-3px);border-color:var(--purple);
+  background:rgba(168,85,247,.14);box-shadow:0 12px 26px rgba(124,58,237,.30)}
+.quick-link:hover .qp,.quick-link:focus-visible .qp{opacity:1;transform:none}
+.quick-link:active{transform:scale(.97)}
+.quick-link.active{border-color:var(--purple);background:rgba(168,85,247,.18)}
+.quick-link.active .qp{opacity:1;transform:none}
+.nav-links a.active{color:#fff;background:rgba(168,85,247,.16)}
+
+/* holofote roxo que segue o toque/mouse nos cards */
+.path-card,.step,.svc-tab{position:relative;overflow:hidden}
+.path-card::after,.step::after,.svc-tab::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(168,85,247,.20),transparent 65%)}
+.path-card:hover::after,.step:hover::after,.svc-tab:hover::after{opacity:1}
+
+/* preço em destaque com brilho discreto */
+.plan.featured .price .val{background:linear-gradient(92deg,var(--violet),#e9d5ff,var(--purple),var(--violet));
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 5s ease-in-out infinite alternate}
+.plan .flag{animation:flagPulse 3s ease-in-out infinite}
+@keyframes flagPulse{0%,100%{box-shadow:0 8px 22px rgba(124,58,237,.5)}50%{box-shadow:0 8px 30px rgba(168,85,247,.85)}}
+
+/* faq: filtros + abertura animada */
+.faq-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.faq-filter{font-family:var(--mono);font-size:.85rem;font-weight:700;color:var(--muted);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;
+  padding:11px 18px;min-height:46px;transition:.2s}
+.faq-filter:hover{border-color:var(--line2);color:#fff;transform:translateY(-2px)}
+.faq-filter[aria-pressed="true"]{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-color:transparent;
+  box-shadow:0 10px 24px rgba(124,58,237,.4)}
+.faq details[hidden]{display:none}
+.faq summary{transition:color .2s,background .2s}
+.faq summary:hover{color:var(--violet)}
+.faq details[open] .a{animation:faqIn .38s ease}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.faq .a strong{color:var(--text)}
+
+/* atalho fixo discreto de contato */
+.float-cta{position:fixed;right:16px;z-index:55;display:none;align-items:center;gap:8px;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font-family:var(--mono);font-size:.85rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;padding:13px 18px;min-height:50px;box-shadow:0 16px 36px rgba(124,58,237,.5)}
+.float-cta.show{display:inline-flex;animation:floatIn .35s ease}
+@keyframes floatIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.float-cta:active{transform:scale(.96)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .svc-tabs{grid-template-columns:repeat(2,1fr)}
+  .svc-panel{grid-template-columns:1fr;gap:28px;padding:30px 24px}
+  .plans{grid-template-columns:1fr;max-width:30rem;margin-inline:auto}
+  .plan.featured{order:-1;margin-top:14px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .path{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;padding:36px 26px;gap:12px}
+  .nav-links{display:none}
+  .nav .btn{margin-left:auto}
+  section{padding-top:72px}
+  .quick-links{grid-template-columns:repeat(2,1fr)}
+  .quick-link:last-child{grid-column:1/-1;justify-content:center}
+  .float-code{display:none}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding-top:44px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .steps{grid-template-columns:1fr}
+  .svc-tab{padding:16px}
+  .term-body{font-size:.82rem;padding:18px;min-height:228px}
+  .final{padding:56px 20px}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Kauã Presença Digital — início">
+      <span class="logo-k" aria-hidden="true">K_</span>
+      <span>Kauã<small>PRESENÇA DIGITAL</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#pacotes">Preços</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <a class="btn btn-primary" href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener">@dev.kaua</a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <span class="float-code f1" aria-hidden="true">&lt;link unico /&gt;</span>
+    <span class="float-code f2" aria-hidden="true">run(presenca);</span>
+    <span class="float-code f3" aria-hidden="true">{ whatsapp: "organizado" }</span>
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>&gt; atendimentos em breve_</span>
+        <h1>Seu negócio em <span class="grad">um único link</span>.</h1>
+        <p class="lead">Site, catálogo, WhatsApp e Google organizados para o cliente <strong>encontrar, entender e chamar</strong> seu negócio sem ficar perdido — feito para comércios e prestadores de serviço.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener">Chamar no Instagram →</a>
+          <a class="btn btn-ghost" href="#pacotes">Ver pacotes e preços</a>
+        </div>
+        <p class="hero-note">// Brasília-DF · <b>@dev.kaua</b> · primeiros projetos em andamento</p>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Terminal mostrando a montagem da presença digital: site, catálogo, WhatsApp e Google organizados em um único link">
+        <div class="term-head" aria-hidden="true"><i></i><i></i><i></i><span>kaua@presenca-digital: ~</span></div>
+        <div class="term-body" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
+        <div class="term-foot" aria-hidden="true">
+          <span class="chip"><b>01</b> site</span>
+          <span class="chip"><b>02</b> catálogo</span>
+          <span class="chip"><b>03</b> whatsapp</span>
+          <span class="chip"><b>04</b> google</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="quickbar reveal in" aria-label="Atalhos rápidos">
+      <div class="quick-links">
+        <a class="quick-link" href="#servicos"><span class="qn">01</span><span class="qp">&gt;</span>Serviços</a>
+        <a class="quick-link" href="#pacotes"><span class="qn">02</span><span class="qp">&gt;</span>Preços</a>
+        <a class="quick-link" href="#processo"><span class="qn">03</span><span class="qp">&gt;</span>Como funciona</a>
+        <a class="quick-link" href="#duvidas"><span class="qn">04</span><span class="qp">&gt;</span>Dúvidas</a>
+        <a class="quick-link" href="#contato"><span class="qn">05</span><span class="qp">&gt;</span>Contato →</a>
+      </div>
+    </nav>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+  </div>
+
+  <!-- CAMINHO DO CLIENTE -->
+  <section aria-labelledby="caminho-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">&gt; o problema</span>
+        <h2 id="caminho-titulo">Cliente perdido não chama. Cliente orientado, chama.</h2>
+        <p>Hoje seu cliente provavelmente te encontra no Instagram, procura o preço, não acha o horário, desiste. Presença digital organizada resolve esse caminho em três passos:</p>
+      </div>
+      <div class="path">
+        <article class="path-card reveal">
+          <span class="num">01 / ENCONTRAR</span>
+          <h3>Ele acha você</h3>
+          <p>Google e Instagram com informações certas: endereço, horário, serviços e o link principal sempre à mão.</p>
+          <span class="arrow">google + instagram →</span>
+        </article>
+        <article class="path-card reveal d1">
+          <span class="num">02 / ENTENDER</span>
+          <h3>Ele entende a oferta</h3>
+          <p>Site e catálogo claros, com serviços e preços organizados. Sem precisar perguntar o básico no direct.</p>
+          <span class="arrow">site + catálogo →</span>
+        </article>
+        <article class="path-card reveal d2">
+          <span class="num">03 / CHAMAR</span>
+          <h3>Ele chama no WhatsApp</h3>
+          <p>Botão direto, saudação pronta e respostas rápidas. A conversa começa do jeito certo, sem atrito.</p>
+          <span class="arrow">whatsapp organizado ✓</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" aria-labelledby="servicos-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">&gt; serviços</span>
+        <h2 id="servicos-titulo">O que eu monto para o seu negócio</h2>
+        <p>Toque em cada serviço para ver o que entra. Tudo pensado para funcionar bem no celular — que é onde seu cliente está.</p>
+      </div>
+
+      <div class="svc-tabs reveal" role="tablist" aria-label="Serviços">
+        <button class="svc-tab" role="tab" aria-selected="true" data-svc="0"><span class="ic">&lt;/&gt;</span><strong>Sites</strong><small>site.html</small></button>
+        <button class="svc-tab" role="tab" aria-selected="false" data-svc="1"><span class="ic">[≡]</span><strong>Catálogos digitais</strong><small>catalogo.link</small></button>
+        <button class="svc-tab" role="tab" aria-selected="false" data-svc="2"><span class="ic">{◉}</span><strong>WhatsApp organizado</strong><small>whatsapp.biz</small></button>
+        <button class="svc-tab" role="tab" aria-selected="false" data-svc="3"><span class="ic">(◎)</span><strong>Google organizado</strong><small>google.maps</small></button>
+      </div>
+
+      <div class="svc-panel reveal" id="svcPanel">
+        <div>
+          <h3 id="svcTitle"></h3>
+          <p id="svcDesc"></p>
+          <ul class="svc-list" id="svcList"></ul>
+        </div>
+        <div class="mock" id="svcMock" aria-hidden="true"></div>
+      </div>
+
+      <div class="sec-head reveal" style="margin-top:64px;margin-bottom:24px">
+        <span class="sec-tag">&gt; para quem é</span>
+        <h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem)">Feito para negócios locais</h2>
+      </div>
+      <div class="forwho reveal">
+        <span>Barbearias</span><span>Salões de beleza</span><span>Lanchonetes</span><span>Lojas</span>
+        <span>Oficinas</span><span>Prestadores de serviço</span><span>Comércios de bairro</span><span>+ o seu negócio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACOTES -->
+  <section id="pacotes" aria-labelledby="pacotes-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">&gt; pacotes</span>
+        <h2 id="pacotes-titulo">Preço claro, sem surpresa</h2>
+        <p>Três pacotes para três momentos do negócio. Os atendimentos abrem em breve — chama no direct para entrar na fila dos primeiros projetos.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <span class="cmd">&gt; pacote.start</span>
+          <h3>Start</h3>
+          <p class="desc">Para quem precisa sair do zero e ter um link profissional para divulgar.</p>
+          <div class="price"><small>R$</small><span class="val" data-count="247">247</span></div>
+          <p class="price-note">pagamento único · projeto inicial</p>
+          <ul>
+            <li>Página única com a cara do negócio</li>
+            <li>Serviços e informações principais</li>
+            <li>Botão direto para o WhatsApp</li>
+            <li>Link para Instagram e localização</li>
+            <li>Visual pensado para o celular</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener">Quero o Start</a>
+        </article>
+
+        <article class="plan featured reveal d1">
+          <span class="flag">★ MAIS COMPLETO</span>
+          <span class="cmd">&gt; pacote.presenca_local</span>
+          <h3>Presença Local</h3>
+          <p class="desc">O conjunto completo: site, catálogo, WhatsApp e Google trabalhando juntos.</p>
+          <div class="price"><small>R$</small><span class="val" data-count="497">497</span></div>
+          <p class="price-note">pagamento único · presença completa</p>
+          <ul>
+            <li>Tudo do pacote Start</li>
+            <li>Catálogo digital de produtos ou serviços</li>
+            <li>WhatsApp organizado: saudação, respostas rápidas e etiquetas</li>
+            <li>Perfil do Google organizado com horário e endereço</li>
+            <li>Um único link para divulgar em tudo</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener">Quero a Presença Local →</a>
+        </article>
+
+        <article class="plan reveal d2">
+          <span class="cmd">&gt; pacote.site_profissional</span>
+          <h3>Site Profissional</h3>
+          <p class="desc">Para quem quer um site mais elaborado, com mais páginas e apresentação completa.</p>
+          <div class="price"><small>R$</small><span class="val" data-count="897">897</span></div>
+          <p class="price-note">pagamento único · projeto sob medida</p>
+          <ul>
+            <li>Site completo, com seções sob medida</li>
+            <li>Apresentação detalhada de serviços</li>
+            <li>Catálogo digital integrado</li>
+            <li>WhatsApp e Google organizados</li>
+            <li>Visual exclusivo para a sua marca</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener">Quero o Site Profissional</a>
+        </article>
+      </div>
+
+      <div class="maint reveal">
+        <p><strong>Manutenção mensal opcional:</strong> atualizações de preços, fotos, horários e pequenos ajustes para sua presença nunca ficar desatualizada.</p>
+        <span class="mprice">R$ 79 – R$ 129/mês</span>
+      </div>
+      <p class="plans-note">// valores de lançamento dos primeiros projetos · orçamento final confirmado no direct, sem compromisso</p>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" aria-labelledby="processo-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">&gt; processo</span>
+        <h2 id="processo-titulo">Como funciona, passo a passo</h2>
+        <p>Sem burocracia e sem linguagem complicada. Você acompanha cada etapa pelo WhatsApp ou Instagram.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="n">01</span>
+          <h3>Conversa</h3>
+          <p>Você me conta qual é o seu negócio, o que vende e o que precisa. Eu entendo o momento e indico o pacote certo.</p>
+          <code>&gt; ouvir_o_negocio()</code>
+        </article>
+        <article class="step reveal d1">
+          <span class="n">02</span>
+          <h3>Proposta</h3>
+          <p>Você recebe a proposta com escopo, valor e prazo combinados antes de começar. Sem surpresa depois.</p>
+          <code>&gt; montar_proposta()</code>
+        </article>
+        <article class="step reveal d2">
+          <span class="n">03</span>
+          <h3>Criação</h3>
+          <p>Eu monto o site, o catálogo e organizo WhatsApp e Google. Você vê o andamento e pede ajustes.</p>
+          <code>&gt; construir_presenca()</code>
+        </article>
+        <article class="step reveal d3">
+          <span class="n">04</span>
+          <h3>Entrega</h3>
+          <p>Você recebe o link único pronto para divulgar e aprende a usar cada parte no dia a dia.</p>
+          <code>&gt; entregar_link() ✓</code>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" aria-labelledby="sobre-titulo">
+    <div class="wrap">
+      <div class="about reveal">
+        <div class="glitch-wrap" aria-hidden="true">
+          <div>
+            <div class="glitch" data-text="K_">K_</div>
+            <p class="glitch-sub"><b>@dev.kaua</b> · Brasília-DF</p>
+          </div>
+        </div>
+        <div>
+          <span class="sec-tag">&gt; sobre</span>
+          <h2 id="sobre-titulo">Opa, eu sou o Kauã.</h2>
+          <p>Sou <strong>estudante de ADS</strong> (Análise e Desenvolvimento de Sistemas) e estou construindo meu trabalho com presença digital para negócios locais aqui de Brasília.</p>
+          <p>Estou <strong>finalizando meus primeiros projetos</strong> — por isso os atendimentos ainda estão marcados como “em breve”. Prefiro abrir as vagas com tudo pronto e bem feito do que prometer o que ainda não entreguei.</p>
+          <p>Se você tem um comércio ou presta serviço e quer ser encontrado, entendido e chamado com facilidade, me chama no direct. Você entra para a lista dos primeiros e a gente conversa sem compromisso.</p>
+          <div class="about-tags">
+            <span class="chip"><b>ADS</b> em andamento</span>
+            <span class="chip"><b>HTML · CSS · JS</b></span>
+            <span class="chip"><b>negócios locais</b></span>
+            <span class="chip"><b>&gt; em breve_</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="duvidas" aria-labelledby="faq-titulo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">&gt; dúvidas</span>
+        <h2 id="faq-titulo">Perguntas frequentes</h2>
+        <p>As dúvidas que mais aparecem antes de começar um projeto — respondidas direto, sem letra miúda. Use os filtros para ir ao que interessa.</p>
+      </div>
+
+      <div class="faq-filters reveal" role="group" aria-label="Filtrar perguntas">
+        <button class="faq-filter" type="button" data-filter="todas" aria-pressed="true">&gt; todas</button>
+        <button class="faq-filter" type="button" data-filter="comecar" aria-pressed="false">para começar</button>
+        <button class="faq-filter" type="button" data-filter="pagamento" aria-pressed="false">preço e pagamento</button>
+        <button class="faq-filter" type="button" data-filter="entrega" aria-pressed="false">depois da entrega</button>
+      </div>
+
+      <div class="faq reveal" id="faqList">
+        <details data-cat="comecar" open>
+          <summary>Você já está atendendo?</summary>
+          <p class="a">Ainda estou <strong>finalizando meus primeiros projetos</strong>, por isso os atendimentos estão marcados como “em breve”. Você já pode me chamar no direct e contar sobre o seu negócio: entra para a lista dos primeiros e eu te aviso assim que abrir, sem compromisso.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>Para quais negócios você trabalha?</summary>
+          <p class="a">Para comércios e prestadores de serviço: barbearias, salões, lanchonetes, lojas, oficinas, profissionais autônomos e outros negócios locais que querem ser encontrados, entendidos e chamados com facilidade.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>Só tenho Instagram e WhatsApp. Funciona para mim?</summary>
+          <p class="a">Funciona — e é justamente o ponto de partida mais comum. Você não abandona nada: o link único vai para a bio do Instagram e organiza o caminho até o seu WhatsApp, com serviços, preços, horário e localização sem o cliente precisar perguntar o básico.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>Qual a diferença entre página de links, catálogo e site?</summary>
+          <p class="a"><strong>Página de links</strong> é a porta de entrada: reúne WhatsApp, Instagram, localização e catálogo em um link só. <strong>Catálogo digital</strong> mostra produtos ou serviços com foto e preço, para o cliente escolher antes de chamar. <strong>Site</strong> é a apresentação completa do negócio, que passa mais confiança. Eles se combinam — na conversa eu indico o que faz sentido para o seu momento.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>O que é “WhatsApp organizado”?</summary>
+          <p class="a">É deixar o WhatsApp do negócio pronto para atender: foto e descrição profissionais, horário de funcionamento, endereço, catálogo com produtos ou serviços, mensagem de saudação, respostas rápidas e etiquetas para organizar os atendimentos.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>Dá para colocar botão de WhatsApp, localização e Google?</summary>
+          <p class="a">Dá. O botão de WhatsApp fica sempre visível para o cliente chamar em um toque, a localização abre a rota no mapa e o perfil do Google fica organizado com horário, endereço e o seu link — para quem procura pelo serviço na região te encontrar.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>O site funciona bem no celular?</summary>
+          <p class="a">Sim. O projeto é pensado primeiro para o celular, que é onde a maioria dos clientes está: texto legível, botões grandes e carregamento rápido. No computador ele também se adapta e fica completo.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>O que eu preciso enviar para começar?</summary>
+          <p class="a">O básico do seu negócio: nome, lista de serviços ou produtos com preços, horário de funcionamento, endereço, número de WhatsApp e Instagram, fotos que você já tem e a logo, se tiver. Na conversa inicial eu te passo uma listinha simples e a gente levanta junto o que faltar.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>Preciso ter logo, fotos e textos prontos?</summary>
+          <p class="a">Não precisa ter tudo pronto. Fotos do celular e as informações do negócio já são um ótimo começo. Eu te oriento no que faltar e organizo os textos a partir do que você me contar — sem você precisar escrever nada elaborado.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>Qual o prazo? Como ele é fechado?</summary>
+          <p class="a">Como referência média: projetos simples, como o Start, levam em torno de <strong>5 a 7 dias úteis</strong>; a Presença Local, de <strong>7 a 12 dias úteis</strong>; e um Site Profissional, de <strong>12 a 20 dias úteis</strong>. O prazo definitivo do seu projeto é confirmado na proposta, antes de começar, e a contagem começa quando a entrada e o material inicial chegam. Se faltar alguma coisa no caminho, eu te aviso na hora.</p>
+        </details>
+        <details data-cat="entrega">
+          <summary>Quantas revisões estão incluídas?</summary>
+          <p class="a">Estão incluídas <strong>duas rodadas de ajustes</strong> dentro do escopo combinado — textos, fotos, cores e ordem das informações. Se no meio do caminho surgir uma ideia nova maior, a gente combina antes, com valor e prazo claros, sem surpresa depois.</p>
+        </details>
+        <details data-cat="pagamento">
+          <summary>Como funciona o orçamento?</summary>
+          <p class="a">Me conta qual é o seu negócio e o que você precisa. A partir dos pacotes desta página, eu monto uma proposta com escopo, valor e prazo — sem compromisso e sem surpresa depois.</p>
+        </details>
+        <details data-cat="pagamento">
+          <summary>Como é o pagamento?</summary>
+          <p class="a">É dividido em duas partes: <strong>50% para começar</strong>, que reserva o início do projeto, e <strong>50% na entrega</strong>, quando o link final está pronto para divulgar. A forma de pagamento é combinada na proposta, antes de qualquer compromisso.</p>
+        </details>
+        <details data-cat="pagamento">
+          <summary>E domínio e hospedagem? Tem custo externo?</summary>
+          <p class="a">Pode ter, e eu te explico antes de fechar. Um domínio próprio (tipo <strong>seunegocio.com.br</strong>) é um registro anual feito no seu nome — o negócio é dono dele, não eu. Hospedagem depende do tipo de projeto. Qualquer custo externo aparece discriminado na proposta: nada de taxa escondida depois.</p>
+        </details>
+        <details data-cat="entrega">
+          <summary>Dá para alterar preços e fotos depois?</summary>
+          <p class="a">Dá. Preço mudou, foto nova, horário diferente — são ajustes simples. Você pode fazer com a manutenção mensal, pedir um ajuste avulso combinado, ou eu te mostro o básico que dá para você mesmo atualizar.</p>
+        </details>
+        <details data-cat="entrega">
+          <summary>O que a manutenção mensal cobre?</summary>
+          <p class="a">Ela é opcional (R$ 79 a R$ 129/mês) e cobre pequenas atualizações de preços, fotos e horários, além de conferir se links e botões continuam funcionando. Não cobre um site novo nem páginas novas — isso é combinado à parte, se um dia fizer sentido.</p>
+        </details>
+        <details data-cat="comecar">
+          <summary>Você atende só Brasília ou também online?</summary>
+          <p class="a">O processo todo é online, pelo WhatsApp e Instagram — conversa, proposta, criação e entrega. Sou de Brasília-DF, mas atendo negócios de outras cidades do mesmo jeito, sem precisar de encontro presencial.</p>
+        </details>
+      </div>
+
+      <p class="plans-note reveal" style="text-align:left;margin-top:24px">// não achou sua dúvida? chama no <a href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener" style="color:var(--violet);font-weight:700">direct do @dev.kaua</a> que eu respondo.</p>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="wrap">
+    <div class="final reveal" id="contato">
+      <span class="badge"><span class="dot" aria-hidden="true"></span>&gt; atendimentos em breve_</span>
+      <h2>Pronto para colocar seu negócio em um único link?</h2>
+      <p>Me chama no direct do Instagram, conta um pouco do seu negócio e entra para a lista dos primeiros projetos.</p>
+      <a class="btn btn-primary" href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener" style="min-height:56px;padding:16px 32px;font-size:1.05rem">Chamar o @dev.kaua →</a>
+      <div class="copy-row">
+        <button class="copy-btn" id="copyBtn" type="button">copiar @dev.kaua</button>
+      </div>
+      <p class="run">run(kaua);</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--text)">Kauã</strong> · Presença Digital · Brasília-DF</span>
+    <span>
+      <a href="#servicos">Serviços</a> ·
+      <a href="#pacotes">Preços</a> ·
+      <a href="#processo">Como funciona</a> ·
+      <a href="#duvidas">Dúvidas</a> ·
+      <a href="#contato">Contato</a> ·
+      <a href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener">Instagram @dev.kaua</a>
+    </span>
+    <span class="run">run(kaua);</span>
+  </div>
+</footer>
+
+<a class="float-cta" id="floatCta" href="https://www.instagram.com/dev.kaua" target="_blank" rel="noopener" aria-label="Contato no Instagram, arroba dev ponto kaua">&gt; contato @dev.kaua</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* barra de progresso */
+  var bar = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* marquee */
+  var words = ["SITES","CATÁLOGOS DIGITAIS","WHATSAPP ORGANIZADO","GOOGLE ORGANIZADO","UM ÚNICO LINK"];
+  var track = document.getElementById("marquee");
+  var seq = words.map(function(w){ return "<span>" + w + " <b>◆</b></span>"; }).join("");
+  track.innerHTML = seq + seq + seq + seq;
+
+  /* terminal: digitação */
+  var lines = [
+    {t:"$ ", c:"p", rest:"kaua --novo-projeto", rc:"w"},
+    {t:"> ", c:"p", rest:"organizando seu negócio...", rc:"dim"},
+    {t:"✓ ", c:"ok", rest:"site no ar, rápido no celular", rc:""},
+    {t:"✓ ", c:"ok", rest:"catálogo com serviços e preços", rc:""},
+    {t:"✓ ", c:"ok", rest:"whatsapp pronto para atender", rc:""},
+    {t:"✓ ", c:"ok", rest:"google com horário e endereço", rc:""},
+    {t:"> ", c:"p", rest:"seu negócio em um único link_", rc:"w"}
+  ];
+  var typed = document.getElementById("typed");
+  function lineHTML(l, partial){
+    var txt = partial == null ? l.rest : l.rest.slice(0, partial);
+    return '<span class="' + l.c + '">' + l.t + '</span><span class="' + l.rc + '">' + txt + "</span>";
+  }
+  if (reduced) {
+    typed.innerHTML = lines.map(function(l){ return lineHTML(l); }).join("<br>");
+  } else {
+    var li = 0, ci = 0, done = [];
+    (function type(){
+      if (li >= lines.length) {
+        setTimeout(function(){ li = 0; ci = 0; done = []; typed.innerHTML = ""; type(); }, 5200);
+        return;
+      }
+      var l = lines[li];
+      ci++;
+      typed.innerHTML = done.concat([lineHTML(l, ci)]).join("<br>");
+      if (ci >= l.rest.length) {
+        done.push(lineHTML(l));
+        li++; ci = 0;
+        setTimeout(type, li === 1 ? 420 : 300);
+      } else {
+        setTimeout(type, 26 + Math.random() * 34);
+      }
+    })();
+  }
+
+  /* serviços: abas */
+  var services = [
+    {
+      title:"Um site com a cara do seu negócio",
+      desc:"Página rápida, bonita e fácil de ler no celular, com tudo que o cliente precisa saber antes de chamar: serviços, horário, endereço e botão direto para o WhatsApp.",
+      list:["Visual moderno, combinando com a sua marca","Serviços e informações organizados","Botão de WhatsApp sempre visível","Funciona bem em qualquer celular"],
+      mock:'<span class="tag">$</span> <b>seu-negocio</b> — página inicial<div class="bar p m"></div><div class="bar s"></div><div class="bar"></div><div class="row"><span>serviços</span><b>organizados ✓</b></div><div class="row"><span>whatsapp</span><b>1 toque →</b></div>'
+    },
+    {
+      title:"Catálogo digital: preço sem precisar perguntar",
+      desc:"Seus produtos ou serviços organizados em um link só, com fotos, descrições e preços. O cliente olha, escolhe e já chama sabendo o que quer.",
+      list:["Produtos ou serviços com foto e preço","Categorias fáceis de navegar","Link único para bio, status e panfleto","Atualização simples quando o preço muda"],
+      mock:'<span class="tag">$</span> <b>catálogo</b> — serviços<div class="row"><span>corte</span><b>R$ —</b></div><div class="row"><span>barba</span><b>R$ —</b></div><div class="row"><span>combo</span><b>R$ —</b></div><div class="bar p s"></div><div class="row"><span>pedir pelo whatsapp</span><b>→</b></div>'
+    },
+    {
+      title:"WhatsApp pronto para atender cliente",
+      desc:"Foto e descrição profissionais, horário, endereço, catálogo, mensagem de saudação, respostas rápidas e etiquetas. O cliente entra, entende e chama sem ficar perdido.",
+      list:["Perfil comercial completo e profissional","Saudação e respostas rápidas prontas","Catálogo dentro do próprio WhatsApp","Etiquetas para organizar os atendimentos"],
+      mock:'<span class="tag">$</span> <b>whatsapp business</b><div class="row"><span>saudação</span><b>ativa ✓</b></div><div class="row"><span>respostas rápidas</span><b>prontas ✓</b></div><div class="row"><span>catálogo</span><b>publicado ✓</b></div><div class="row"><span>etiquetas</span><b>organizadas ✓</b></div>'
+    },
+    {
+      title:"Google: encontrado por quem está perto",
+      desc:"Perfil da empresa organizado no Google e no Maps, com horário, endereço, fotos e link — para aparecer quando alguém procura pelo seu serviço na região.",
+      list:["Perfil da empresa completo e atualizado","Horário de funcionamento correto","Endereço e rota no Maps","Link do site e do WhatsApp no perfil"],
+      mock:'<span class="tag">$</span> <b>google</b> — perfil da empresa<div class="row"><span>endereço</span><b>no mapa ◎</b></div><div class="row"><span>horário</span><b>atualizado ✓</b></div><div class="row"><span>fotos</span><b>publicadas ✓</b></div><div class="row"><span>link único</span><b>conectado ✓</b></div>'
+    }
+  ];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".svc-tab"));
+  var panel = document.getElementById("svcPanel");
+  var sTitle = document.getElementById("svcTitle");
+  var sDesc = document.getElementById("svcDesc");
+  var sList = document.getElementById("svcList");
+  var sMock = document.getElementById("svcMock");
+  function showService(i){
+    var s = services[i];
+    tabs.forEach(function(t, j){ t.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    sTitle.textContent = s.title;
+    sDesc.textContent = s.desc;
+    sList.innerHTML = s.list.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    sMock.innerHTML = s.mock;
+    panel.classList.remove("fade-swap");
+    void panel.offsetWidth;
+    panel.classList.add("fade-swap");
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ showService(parseInt(t.dataset.svc, 10)); });
+  });
+  showService(0);
+
+  /* reveal + contagem de preços */
+  function countUp(el){
+    var target = parseInt(el.dataset.count, 10);
+    if (reduced) { el.textContent = target; return; }
+    var start = null;
+    function frame(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1100, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          e.target.querySelectorAll("[data-count]").forEach(countUp);
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:.14});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){
+      el.classList.add("in");
+      el.querySelectorAll("[data-count]").forEach(countUp);
+    });
+  }
+
+  /* serviços: rotação automática até a pessoa interagir */
+  if (!reduced) {
+    var autoSvc = true, svcPaused = false;
+    tabs.forEach(function(t){
+      t.addEventListener("click", function(){ autoSvc = false; });
+    });
+    [document.querySelector(".svc-tabs"), panel].forEach(function(el){
+      if (!el) return;
+      el.addEventListener("pointerenter", function(){ svcPaused = true; });
+      el.addEventListener("pointerleave", function(){ svcPaused = false; });
+      el.addEventListener("focusin", function(){ svcPaused = true; });
+      el.addEventListener("focusout", function(){ svcPaused = false; });
+    });
+    setInterval(function(){
+      if (!autoSvc || svcPaused || document.hidden) return;
+      var r = panel.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var cur = 0;
+      tabs.forEach(function(t, j){ if (t.getAttribute("aria-selected") === "true") cur = j; });
+      showService((cur + 1) % tabs.length);
+    }, 5200);
+  }
+
+  /* holofote roxo nos cards */
+  document.querySelectorAll(".path-card,.step,.svc-tab").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  /* faq: filtros por tema */
+  var faqBtns = Array.prototype.slice.call(document.querySelectorAll(".faq-filter"));
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll("#faqList details"));
+  faqBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.dataset.filter;
+      faqBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var firstShown = null;
+      faqItems.forEach(function(item){
+        var show = f === "todas" || item.dataset.cat === f;
+        item.hidden = !show;
+        if (show && !firstShown) firstShown = item;
+      });
+      if (f !== "todas" && firstShown) firstShown.open = true;
+    });
+  });
+
+  /* atalhos: destaque da seção atual */
+  var spyLinks = Array.prototype.slice.call(
+    document.querySelectorAll(".quick-link,.nav-links a"));
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        spyLinks.forEach(function(a){
+          a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+        });
+      });
+    }, {rootMargin:"-38% 0px -52% 0px"});
+    ["servicos","pacotes","processo","duvidas","sobre","contato"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  /* atalho fixo de contato: aparece ao rolar, some na seção de contato */
+  var floatCta = document.getElementById("floatCta");
+  var contatoEl = document.getElementById("contato");
+  var contatoVisible = false;
+  function updateFloat(){
+    floatCta.classList.toggle("show", window.scrollY > 720 && !contatoVisible);
+  }
+  window.addEventListener("scroll", updateFloat, {passive:true});
+  if ("IntersectionObserver" in window && contatoEl) {
+    new IntersectionObserver(function(entries){
+      contatoVisible = entries[0].isIntersecting;
+      updateFloat();
+    }, {threshold:.12}).observe(contatoEl);
+  }
+  updateFloat();
+
+  /* copiar @ */
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function(){
+    var done = function(){
+      copyBtn.textContent = "copiado ✓ @dev.kaua";
+      setTimeout(function(){ copyBtn.textContent = "copiar @dev.kaua"; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("@dev.kaua").then(done).catch(done);
+    } else { done(); }
+  });
+})();
+</script>
+</body>
+</html>
